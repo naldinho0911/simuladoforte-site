@@ -376,5 +376,24 @@ b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTim
   new IntersectionObserver(function(es){mob.classList.toggle('on',!es[0].isIntersecting)}).observe(hero);
 })();
 </script>
+<script>
+/* Origem da venda: leva o criativo (utm_content) ate o checkout da Hotmart como sck/src */
+(function(){
+  function limpa(v){return (v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,60)}
+  var q=new URLSearchParams(location.search),o=null,K='sf_origem',DIAS=30;
+  var src=q.get('utm_source'),ad=q.get('utm_content')||q.get('utm_campaign');
+  if(src||ad){o={src:limpa(src||'outro'),sck:limpa(ad||'sem_criativo'),t:Date.now()}}
+  else if(q.get('fbclid')){o={src:'facebook',sck:'fb_sem_utm',t:Date.now()}}
+  try{
+    if(o){localStorage.setItem(K,JSON.stringify(o))}
+    else{var g=JSON.parse(localStorage.getItem(K)||'null');if(g&&Date.now()-g.t<DIAS*864e5){o=g}}
+  }catch(e){}
+  if(!o){o={src:'direto',sck:'direto'}}
+  function aplica(a){try{var u=new URL(a.href);u.searchParams.set('src',o.src);u.searchParams.set('sck',o.sck);a.href=u.toString()}catch(e){}}
+  function todos(){document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(aplica)}
+  todos();
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)aplica(a)},true);
+})();
+</script>
 </body>
 </html>
