@@ -155,9 +155,10 @@ footer{padding:32px 20px 90px;text-align:center;font-size:13px;line-height:1.6;c
 @keyframes blink{50%{opacity:.25}}
 .paused *,.paused{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
+.jan .faixa,.jan .lanc{display:none!important}</style>
 </head>
 <body>
+<script>try{if(Date.now()>=Date.UTC(2027,0,1,3)||/[?&]simular=jan/.test(location.search))document.documentElement.className+=" jan"}catch(e){}</script>
 <div class="faixa">Preço de lançamento só até 31/12 · <a href="#trilhas">ver trilhas</a></div>
 <header class="top">
 <div class="logo"><div class="sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d1a42" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>SIMULADOS SOLDADO PE</div>
@@ -394,6 +395,38 @@ b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTim
   function todos(){document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(aplica)}
   todos();
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)aplica(a)},true);
+})();
+</script>
+<script>
+(function(){
+  // troca de preço em 1/1/2027 00:00 (horário de Recife)
+  if(!/(^| )jan( |$)/.test(document.documentElement.className))return;
+  var offs={xgxnascf:'axsk9n2g',cop1hptt:'n0ahoz4l','620ck0zg':'tyj7w3pt'};
+  function troca(){
+    document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
+      var h=a.getAttribute('href');
+      for(var k in offs)h=h.replace('off='+k,'off='+offs[k]);
+      a.setAttribute('href',h);
+    });
+  }
+  troca();
+  document.querySelectorAll('.price').forEach(function(p){
+    var b=p.querySelector('b'),sm=p.querySelector('small');if(!b)return;
+    if(b.textContent.trim()==='R$ 57'){b.textContent='R$ 67';if(sm)sm.textContent='à vista no Pix ou em até 12x no cartão'}
+    else if(b.textContent.trim()==='R$ 97'){b.textContent='R$ 117';if(sm)sm.textContent='à vista no Pix ou em até 12x no cartão'}
+  });
+  document.querySelectorAll('strong.y').forEach(function(e){if(e.textContent.trim()==='R$ 57'){
+    e.textContent='R$ 67';var p=e.parentNode;
+    p.innerHTML=p.innerHTML.replace(' no preço de lançamento (até 31/12)','');
+  }});
+  document.querySelectorAll('.eco').forEach(function(e){e.textContent=e.textContent.replace('R$ 48,50','R$ 58,50')});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),t;
+  while(t=w.nextNode()){
+    var v=t.nodeValue;if(t.parentNode.nodeName==='SCRIPT')continue;
+    if(v.indexOf('por R$ 97')>-1)t.nodeValue=v.replace('por R$ 97','por R$ 117');
+  }
+  // o script de origem pode reescrever os links depois; garante a oferta nova no clique
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)troca()},true);
 })();
 </script>
 </body>
