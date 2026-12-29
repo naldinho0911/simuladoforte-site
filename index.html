@@ -412,8 +412,8 @@ b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTim
   troca();
   document.querySelectorAll('.price').forEach(function(p){
     var b=p.querySelector('b'),sm=p.querySelector('small');if(!b)return;
-    if(b.textContent.trim()==='R$ 57'){b.textContent='R$ 67';if(sm)sm.textContent='à vista no Pix ou em até 12x no cartão'}
-    else if(b.textContent.trim()==='R$ 97'){b.textContent='R$ 117';if(sm)sm.textContent='à vista no Pix ou em até 12x no cartão'}
+    if(b.textContent.trim()==='R$ 57'){b.textContent='R$ 67';if(sm)sm.textContent='à vista no Pix ou 12x de R$ 6,93 no cartão'}
+    else if(b.textContent.trim()==='R$ 97'){b.textContent='R$ 117';if(sm)sm.textContent='à vista no Pix ou 12x de R$ 12,10 no cartão'}
   });
   document.querySelectorAll('strong.y').forEach(function(e){if(e.textContent.trim()==='R$ 57'){
     e.textContent='R$ 67';var p=e.parentNode;
